@@ -43,13 +43,9 @@
 
 % ===== 英文摘要 =====
 \begin{enabstract}
-  The English abstract should correspond to the Chinese abstract. Use Times New Roman,
-  14pt (四号). All other formatting requirements follow those for the Chinese abstract
-  and keywords.
+  The English abstract should correspond to the Chinese abstract. Use Times New Roman, 14pt (四号). All other formatting requirements follow those for the Chinese abstract and keywords.
 
-  This is where the abstract content goes. Please replace this text with the actual
-  English abstract of the thesis. The abstract should concisely describe the research
-  purpose, methods, results, and conclusions.
+  This is where the abstract content goes. Please replace this text with the actual English abstract of the thesis. The abstract should concisely describe the research purpose, methods, results, and conclusions.
 \end{enabstract}
 \enkeywords{keyword1；keyword2；keyword3}
 
@@ -123,13 +119,14 @@
 \section{第二部分}
 
 插图应精选，尺寸应合理，按在论文中出现的先后顺序用阿拉伯数字统一编号，
-比如：图 1、图 2……图编号必须连续，不得重复或跳跃。全文仅有一图时，可不编序号，
-在图标题前加「附图」字样即可。
+比如：图 1、图 2……图编号必须连续，不得重复或跳跃。
+一张图片占整行的示例见图 \ref{fig:single}。一行排版两张图片的示例见图 \ref{fig:left} 和图 \ref{fig:right}。
 
 % 一排一张图片示例
 \begin{figure}[htbp]
   \centering
-  \colorbox{gray!20}{\parbox{0.6\textwidth}{\centering\vspace{3cm}【图片占位，请替换为实际图片】\vspace{3cm}}}
+  \placeholder{0.6\textwidth}{3cm}{【图片占位，请替换为实际图片】}
+  % \includegraphics[width=0.6\textwidth]{figures/your-image.png}
   \caption{单张图片示例}
   \label{fig:single}
 \end{figure}
@@ -139,17 +136,41 @@
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    {\setlength{\fboxsep}{0pt}\colorbox{gray!20}{\parbox{\linewidth}{\centering\vspace{2cm}【图片1占位】\vspace{2cm}}}}
+    \placeholder{\linewidth}{2cm}{【图片1占位】}
+    % \includegraphics[width=\linewidth]{figures/image-left.png}
     \caption{左侧图片示例}
     \label{fig:left}
   \end{minipage}
   \hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    {\setlength{\fboxsep}{0pt}\colorbox{gray!20}{\parbox{\linewidth}{\centering\vspace{2cm}【图片2占位】\vspace{2cm}}}}
+    \placeholder{\linewidth}{2cm}{【图片2占位】}
+    % \includegraphics[width=\linewidth]{figures/image-right.png}
     \caption{右侧图片示例}
     \label{fig:right}
   \end{minipage}
+\end{figure}
+
+% 多子图示例
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \placeholder{\linewidth}{2cm}{【子图（a）占位】}
+    % \includegraphics[width=\linewidth]{figures/sub-a.png}
+    \caption{}
+    \label{fig:sub:a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \placeholder{\linewidth}{2cm}{【子图（b）占位】}
+    % \includegraphics[width=\linewidth]{figures/sub-b.png}
+    \caption{}
+    \label{fig:sub:b}
+  \end{subfigure}
+  \caption{多子图示例}
+  \label{fig:multi}
 \end{figure}
 
 % --- 第三部分 ---

@@ -32,6 +32,14 @@
 \RequirePackage[numbers,sort&compress]{natbib}
 \RequirePackage{enumitem}
 \RequirePackage{indentfirst}
+\RequirePackage{subcaption}
+
+% ---------- 图片占位框 ----------
+% 用法：\placeholder{宽度}{上下留白}{文字}
+\newcommand{\placeholder}[3]{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{gray!20}{\parbox{#1}{\centering\vspace{#2}#3\vspace{#2}}}%
+  \endgroup}
 
 % ---------- 页面设置 ----------
 \geometry{
@@ -54,7 +62,7 @@
     BoldFont   = SimHei,
     BoldFeatures={Path=./fonts/, Extension=.ttf}
   ]
-  \setCJKsansfont{SimHei}[Path=./fonts/, Extension=.ttf, BoldFont=*, BoldFeatures={FakeBold=4}]
+  \setCJKsansfont{SimHei}[Path=./fonts/, Extension=.ttf, BoldFont=*]
   \setCJKmonofont{Fangsong}[Path=./fonts/, Extension=.ttf]
   \setCJKfamilyfont{zhsong}{Simsun}[
     Path       = ./fonts/,
@@ -63,7 +71,7 @@
     BoldFont   = SimHei,
     BoldFeatures={Path=./fonts/, Extension=.ttf}
   ]
-  \setCJKfamilyfont{zhhei}{SimHei}[Path=./fonts/, Extension=.ttf, BoldFont=*, BoldFeatures={FakeBold=4}]
+  \setCJKfamilyfont{zhhei}{SimHei}[Path=./fonts/, Extension=.ttf, BoldFont=*]
   \setCJKfamilyfont{zhfs}{Fangsong}[Path=./fonts/, Extension=.ttf]
   \setCJKfamilyfont{zhkai}{STKaiti}
   \newfontfamily\timesfont{Times New Roman}
@@ -72,10 +80,10 @@
   \IfFontExistsTF{Songti SC}{
     % macOS 系统字体
     \setCJKmainfont{Songti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-    \setCJKsansfont{Heiti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+    \setCJKsansfont{Heiti SC}[BoldFont=*]
     \setCJKmonofont{STFangsong}
     \setCJKfamilyfont{zhsong}{Songti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-    \setCJKfamilyfont{zhhei}{Heiti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+    \setCJKfamilyfont{zhhei}{Heiti SC}[BoldFont=*]
     \setCJKfamilyfont{zhfs}{STFangsong}
     \setCJKfamilyfont{zhkai}{STKaiti}
     \newfontfamily\timesfont{Times}
@@ -83,20 +91,20 @@
     \IfFontExistsTF{SimSun}{
       % Windows 系统字体
       \setCJKmainfont{SimSun}[BoldFont=SimHei]
-      \setCJKsansfont{SimHei}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKsansfont{SimHei}[BoldFont=*]
       \setCJKmonofont{FangSong}
       \setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei]
-      \setCJKfamilyfont{zhhei}{SimHei}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKfamilyfont{zhhei}{SimHei}[BoldFont=*]
       \setCJKfamilyfont{zhfs}{FangSong}
       \setCJKfamilyfont{zhkai}{KaiTi}
       \newfontfamily\timesfont{Times New Roman}
     }{
       % Linux / 其他：尝试通用名称
       \setCJKmainfont{Noto Serif CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-      \setCJKsansfont{Noto Sans CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKsansfont{Noto Sans CJK SC}[BoldFont=*]
       \setCJKmonofont{Noto Sans Mono CJK SC}
       \setCJKfamilyfont{zhsong}{Noto Serif CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-      \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}[BoldFont=*]
       \setCJKfamilyfont{zhfs}{Noto Sans Mono CJK SC}
       \setCJKfamilyfont{zhkai}{Noto Serif CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
       \newfontfamily\timesfont{Times New Roman}
@@ -215,20 +223,18 @@
   \noindent
   \hangafter=1
   \setlength{\hangindent}{21pt}
-  \fangsong\zihao{5}\setstretch{1.5}\selectfont
+  \fangsong\zihao{5}\setlength{\baselineskip}{15.75pt}%
   #1\par
 }
 
 \newenvironment{referenceslist}{%
-  \setstretch{1.5}\selectfont
-  \fangsong\zihao{5}
+  \fangsong\zihao{5}\setlength{\baselineskip}{15.75pt}%
 }{}
 
 % ---------- 附录格式 ----------
 \newenvironment{appendixcontent}{%
-  \fangsong\zihao{5}\setstretch{1.5}\selectfont
+  \fangsong\zihao{5}\setlength{\baselineskip}{15.75pt}%
   \setlength{\parindent}{21pt}
-  \setlength{\baselineskip}{15.75pt}
 }{}
 
 % ---------- 内部存储变量 ----------
@@ -372,6 +378,7 @@
 }
 
 \newcommand{\cnkeywords}[1]{%
+  \setlength{\parskip}{0pt}%
   \setlength{\parindent}{28pt}
   {\heiti\zihao{4} 关键词：}%
   {\songti\zihao{-4} #1}%
@@ -397,6 +404,7 @@
 }
 
 \newcommand{\enkeywords}[1]{%
+  \setlength{\parskip}{0pt}%
   \setlength{\parindent}{28pt}
   {\heiti\zihao{4}\bfseries Keywords: }%
   {\timesfont\zihao{4} #1}%
