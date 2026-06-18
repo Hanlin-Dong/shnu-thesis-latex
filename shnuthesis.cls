@@ -30,7 +30,6 @@
 \RequirePackage{fancyhdr}
 \RequirePackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,unicode]{hyperref}
 \RequirePackage[backend=biber,style=gb7714-2015]{biblatex}
-\addbibresource{references.bib}
 \RequirePackage{enumitem}
 \RequirePackage{indentfirst}
 \RequirePackage{subcaption}
@@ -400,7 +399,6 @@
 
 % ---------- 英文摘要 ----------
 \newcommand{\enabstracttitle}{%
-  \newpage
   \vspace*{1cm}
   {\centering\heiti\zihao{3} Abstract\par}
   \vspace{0.5cm}
