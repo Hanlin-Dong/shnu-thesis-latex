@@ -29,7 +29,8 @@
 \RequirePackage{tocloft}
 \RequirePackage{fancyhdr}
 \RequirePackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,unicode]{hyperref}
-\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[backend=biber,style=gb7714-2015]{biblatex}
+\addbibresource{references.bib}
 \RequirePackage{enumitem}
 \RequirePackage{indentfirst}
 \RequirePackage{subcaption}
@@ -227,17 +228,14 @@
 \renewcommand{\footrulewidth}{0pt}
 
 % ---------- 参考文献格式 ----------
-\newcommand{\referenceitem}[1]{%
-  \noindent
-  \hangafter=1
-  \setlength{\hangindent}{21pt}
-  \fangsong\zihao{5}\setlength{\baselineskip}{15.75pt}%
-  #1\par
+% 使用 biblatex-gb7714-2015 宏包，符合中国国家标准 GB/T 7714-2015
+% 参考文献字体：仿宋体，五号（10.5pt），1.5 倍行距
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibhang}{21pt}
+\AtBeginBibliography{%
+  \fangsong\zihao{5}%
+  \setlength{\baselineskip}{15.75pt}%
 }
-
-\newenvironment{referenceslist}{%
-  \fangsong\zihao{5}\setlength{\baselineskip}{15.75pt}%
-}{}
 
 % ---------- 附录格式 ----------
 \newenvironment{appendixcontent}{%

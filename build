@@ -3,9 +3,15 @@ set -e
 
 echo "==> Compiling thesis-template.tex with XeLaTeX..."
 xelatex -interaction=nonstopmode thesis-template.tex
+
+echo "==> Running Biber for bibliography..."
+biber thesis-template
+
+echo "==> Compiling again with XeLaTeX..."
+xelatex -interaction=nonstopmode thesis-template.tex
 xelatex -interaction=nonstopmode thesis-template.tex
 
 echo "==> Cleaning up intermediate files..."
-rm -f thesis-template.{aux,log,out,toc,synctex.gz,fls,fdb_latexmk} texput.log
+rm -f thesis-template.{aux,log,out,toc,synctex.gz,fls,fdb_latexmk,bbl,bcf,blg} texput.log
 
 echo "==> Done. Output: thesis-template.pdf"

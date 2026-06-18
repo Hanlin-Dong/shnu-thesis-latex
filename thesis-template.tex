@@ -63,7 +63,9 @@
 \section{导言}
 
 这里填写导言（绪论）内容。正文使用宋体、小四号（12pt），首行缩进 2 字符，
-行距为固定值 20 磅。
+行距为固定值 20 磅。参考文献引用示例：文献 \cite{lin2002social} 讨论了社会保险基金管理，
+文献 \cite{su1988huaihai} 是历史文献，文献 \cite{example_journal} 是期刊文章示例，
+文献 \cite{example_book} 是书籍示例，文献 \cite{example_thesis} 是学位论文示例。
 
 % --- 二级标题示例 ---
 \subsection{第一点}
@@ -223,16 +225,7 @@
 \newpage
 \phantomsection
 \addcontentsline{toc}{section}{参考文献}
-\section*{\centering\heiti\zihao{3}\bfseries 参考文献}
-
-\setlength{\parindent}{0pt}
-\begin{referenceslist}
-  \referenceitem{[1] 林义. 社会保险基金管理[M]. 北京：中国劳动社会保障出版社，2002：21.}
-  \referenceitem{[2] 粟裕. 关于举行淮海战役致中央军委的电报[A]. 中共中央党史资料征集委员会主编. 淮海战役：第1册[C]. 北京：中共党史资料出版社，1988：15-16.}
-  \referenceitem{[3] 作者. 文章标题[J]. 期刊名，年份，卷(期)：起止页码.}
-  \referenceitem{[4] 作者. 书名[M]. 出版地：出版社，年份.}
-  \referenceitem{[5] 作者. 论文题目[D]. 学校所在地：学校名称，年份.}
-\end{referenceslist}
+\printbibliography[title=\centering\heiti\zihao{3}\bfseries 参考文献]
 
 % --- 附录 ---
 \newpage
