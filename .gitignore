@@ -11,6 +11,10 @@
 *.fdb_latexmk
 texput.log
 
+# Temp files
+*.run.xml
+*.docx
+
 # Editor temp files
 ~$*
 
