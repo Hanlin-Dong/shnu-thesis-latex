@@ -1,374 +1,23 @@
 % !TEX program = xelatex
 % ===========================================================================
-% 上海师范大学本科毕业论文（设计）LaTeX 模板
+% 上海师范大学本科毕业论文（设计）LaTeX 模板 — 使用示例
 % ===========================================================================
 
-\documentclass[zihao=-4,UTF8,linespread=1.0,fontset=none]{ctexart}
+\documentclass{shnuthesis}
 
-% ==================== 页面设置 ====================
-\usepackage{geometry}
-\geometry{
-  paper       = a4paper,
-  top         = 2.54cm,
-  bottom      = 2.54cm,
-  left        = 3.17cm,
-  right       = 3.17cm,
-  headheight  = 1.5cm,
-  footskip    = 1.75cm,
-}
+% ==================== 论文元数据 ====================
+% 在此处填写论文信息，封面和诚信声明会自动引用
+\title{论文题目示例}
+\etitle{Sample Thesis Title}
+\college{教育学院}
+\major{2022级计算机科学与技术}
+\author{张三}
+\studentid{202218001}
+\advisor{李四 教授}
+\thesisdate{26}{06}
+% 如 logo 不在当前目录，取消下行注释并修改路径
+% \logo{path/to/logo.jpeg}
 
-% ==================== 数学与符号 ====================
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsfonts}
-
-% ==================== 图形与表格 ====================
-\usepackage{graphicx}
-\usepackage{array}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{multirow}
-\usepackage{tabularx}
-\usepackage[labelfont=bf,labelsep=space,tableposition=above,figureposition=below]{caption}
-\captionsetup{font={footnotesize},skip=0pt}
-
-% ==================== 颜色支持 ====================
-\usepackage{xcolor}
-
-% ==================== 行距控制 ====================
-\usepackage{setspace}
-
-% ==================== 标题格式定制 ====================
-\usepackage{titlesec}
-
-% ==================== 目录定制 ====================
-\usepackage{tocloft}
-
-% ==================== 页眉页脚 ====================
-\usepackage{fancyhdr}
-
-% ==================== 超链接 ====================
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,unicode]{hyperref}
-
-% ==================== 引用 ====================
-\usepackage[numbers,sort&compress]{natbib}
-
-% ==================== 列表 ====================
-\usepackage{enumitem}
-
-% ==================== 字体 ====================
-% ctex 已自动定义 \songti \heiti \fangsong \kaiti 命令
-% 以下指定系统字体以匹配 Word 模板要求
-% macOS：Songti SC（宋体）、Heiti SC（黑体）、STFangsong（仿宋）、STKaiti（楷体）
-% Windows：SimSun（宋体）、SimHei（黑体）、FangSong（仿宋）、KaiTi（楷体）
-% 如需指定其他字体，请修改下方字体名称
-% 使用 fontset=none 禁用 ctex 自动字体配置，手动设置以启用伪粗体
-\setCJKmainfont{Songti SC}[BoldFont=* ,BoldFeatures={FakeBold=4}]
-\setCJKsansfont{Heiti SC}[BoldFont=* ,BoldFeatures={FakeBold=4}]
-\setCJKmonofont{STFangsong}
-\setCJKfamilyfont{zhsong}{Songti SC}[BoldFont=* ,BoldFeatures={FakeBold=4}]
-\setCJKfamilyfont{zhhei}{Heiti SC}[BoldFont=* ,BoldFeatures={FakeBold=4}]
-\setCJKfamilyfont{zhfs}{STFangsong}
-\setCJKfamilyfont{zhkai}{STKaiti}
-\newcommand{\songti}{\CJKfamily{zhsong}}
-\newcommand{\heiti}{\CJKfamily{zhhei}}
-\newcommand{\fangsong}{\CJKfamily{zhfs}}
-\newcommand{\kaishu}{\CJKfamily{zhkai}}
-
-% 西文字体：Times（macOS 系统自带，Times New Roman 风格）
-% Windows/Linux 用户可将下方改为 Times New Roman
-\setmainfont{Times}
-\setsansfont{Arial}
-\setmonofont{Courier New}
-
-% 西文 Times 风格字体切换（用于英文章节）
-\newfontfamily\timesfont{Times}
-
-% ==================== 中文摘要关键词间距 ====================
-% 使中文关键词间的分号后有合适间距
-\newcommand{\cnkwsep}{；\hspace{0.5em}}
-
-% ==================== 正文行距（固定值 20 磅） ====================
-\setlength{\baselineskip}{20pt}
-\setlength{\parskip}{0pt}
-
-% ==================== 段落首行缩进（2 字符 = 24pt，对应小四号 12pt） ====================
-\ctexset{
-  secnumdepth    = 3,       % 编号深度到 subsubsection（与 Word 一致）
-  tocdepth       = 3,       % 目录深度到 subsubsection（与 Word 一致）
-  punct           = quanjiao,
-  space           = auto,
-  autoindent      = true,
-}
-
-% 首行缩进 2 字符（小四号 × 2 = 24pt）
-\usepackage{indentfirst}
-\setlength{\parindent}{24pt}
-
-% ==================== 一级标题：黑体 三号(16pt) 居中 单倍行距 段前段后 0 ====================
-\titleformat{\section}
-  {\centering\heiti\zihao{3}\bfseries\linespread{1}\selectfont}
-  {\thesection}{1em}{}
-\titlespacing*{\section}{0pt}{0pt}{0pt}
-
-% ==================== 二级标题：黑体 小三(15pt) 左对齐 单倍行距 段前段后 0 ====================
-\titleformat{\subsection}
-  {\heiti\zihao{-3}\bfseries\linespread{1}\selectfont}
-  {\thesubsection}{1em}{}
-\titlespacing*{\subsection}{0pt}{0pt}{0pt}
-
-% ==================== 三级标题：黑体 四号(14pt) 左对齐 单倍行距 段前段后 0 左缩进 0.85cm ====================
-\titleformat{\subsubsection}
-  {\heiti\zihao{4}\bfseries\linespread{1}\selectfont}
-  {\thesubsubsection}{1em}{}
-\titlespacing*{\subsubsection}{0.85cm}{0pt}{0pt}
-
-% ==================== 四级标题：黑体 小四(12pt) 左对齐 单倍行距 段前段后 0 不编号 左缩进 0.85cm ====================
-\titleformat{\paragraph}
-  {\heiti\zihao{-4}\bfseries\linespread{1}\selectfont}
-  {}{0em}{}
-\titlespacing*{\paragraph}{0.85cm}{0pt}{0pt}
-
-% ==================== 目录格式 ====================
-% 目录标题：黑体 三号 16pt 居中（Word: SimHei 16pt jc=center）
-\renewcommand{\cfttoctitlefont}{\heiti\zihao{3}\bfseries}
-\renewcommand{\cftaftertoctitle}{\hfill}
-
-% 目录一级条目：宋体 小四号 12pt 加粗，缩进 10.5pt（Word TOC2 left=210）
-\renewcommand{\cftsecfont}{\songti\zihao{-4}\bfseries}
-\renewcommand{\cftsecpagefont}{\songti\zihao{-4}}
-\setlength{\cftsecindent}{10.5pt}
-\setlength{\cftsecnumwidth}{12pt}
-
-% 目录二级条目：宋体 小四号 12pt，缩进 21pt（Word TOC3 left=420）
-\renewcommand{\cftsubsecfont}{\songti\zihao{-4}}
-\renewcommand{\cftsubsecpagefont}{\songti\zihao{-4}}
-\setlength{\cftsubsecindent}{21pt}
-\setlength{\cftsubsecnumwidth}{18pt}
-
-% 目录三级条目：宋体 小四号 12pt，缩进 31.5pt（Word TOC4 left=630）
-\renewcommand{\cftsubsubsecfont}{\songti\zihao{-4}}
-\renewcommand{\cftsubsubsecpagefont}{\songti\zihao{-4}}
-\setlength{\cftsubsubsecindent}{31.5pt}
-\setlength{\cftsubsubsecnumwidth}{18pt}
-
-% 目录点线前导符（与 Word 模板一致）
-\renewcommand{\cftsecleader}{\cftdotfill{\cftsecdotsep}}
-\renewcommand{\cftsubsecleader}{\cftdotfill{\cftsubsecdotsep}}
-\renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftsubsubsecdotsep}}
-
-% 目录行距：固定 20pt（Word: line=400 exact），段前段后 0
-\renewcommand{\cftsecafterpnum}{\vskip 0pt}
-\renewcommand{\cftsubsecafterpnum}{\vskip 0pt}
-\renewcommand{\cftsubsubsecafterpnum}{\vskip 0pt}
-\setlength{\cftbeforesecskip}{0pt}
-\setlength{\cftbeforesubsecskip}{0pt}
-\setlength{\cftbeforesubsubsecskip}{0pt}
-
-% ==================== 页眉页脚 ====================
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[C]{\zihao{-5}\songti 上海师范大学本科毕业论文（设计）}
-\fancyfoot[C]{\zihao{-5}\thepage}
-\renewcommand{\headrulewidth}{0.5pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% ==================== 参考文献格式 ====================
-% 参考文献条目（仿宋、五号、1.5 倍行距、悬挂缩进）
-\newcommand{\referenceitem}[1]{%
-  \noindent
-  \hangafter=1
-  \setlength{\hangindent}{21pt}% 约 2 字符（五号 10.5pt × 2）
-  \fangsong\zihao{5}\setstretch{1.5}\selectfont
-  #1\par
-}
-
-% 参考文献列表环境
-\newenvironment{referenceslist}{%
-  \setstretch{1.5}\selectfont
-  \fangsong\zihao{5}
-}{}
-
-% ==================== 附录格式 ====================
-% 附录正文（仿宋、五号、1.5 倍行距、首行缩进 2 字符）
-\newenvironment{appendixcontent}{%
-  \fangsong\zihao{5}\setstretch{1.5}\selectfont
-  \setlength{\parindent}{21pt}% 五号 10.5pt × 2
-  \setlength{\baselineskip}{15.75pt}% 五号 1.5 倍 ≈ 15.75pt
-}{}
-
-% ==================== 封面 ====================
-\newcommand{\makecover}{
-  \thispagestyle{empty}
-  \begin{titlepage}
-    \centering
-    % \setlength{\parskip}{0pt}
-    % 学校模板的基线间距为 15.6pt
-
-    % 学校 LOGO
-    % 距离顶端 2.9 * 15.6pt = 47.2pt
-    % 高度 19.3mm / 0.35 (mm/pt) = 55.14pt
-    \vspace{47.2pt}
-    \includegraphics[height=55.14pt]{logo.jpeg}
-
-    % 标题
-    % 以第11格为基线，则与图片底部距离 11 * 15.6 - 47.2 - 55.14 - 28 = 41.26pt
-    % 与图片底部间距2格
-    \vspace{31.2pt}
-    % 大标题：黑体 28pt 加粗 居中
-    % 空格用半角，括号用全角
-    {\heiti\fontsize{28pt}{28pt}\selectfont\bfseries
-     本\hspace{0.5em}科\hspace{0.5em}毕\hspace{0.5em}业\hspace{0.5em}论\hspace{0.5em}文（设\hspace{0.5em}计）
-    \par}
-
-    % 题目
-    % 间距6格 6 * 15.6pt = 93.6pt
-    \vspace{93.6pt}
-    % 题目栏：与文档左侧对齐，用表格排版
-    % 题目中文基线在第18格，英文基线在第20格，间距31.2pt
-    {\heiti\zihao{-3}
-     \noindent
-     \begin{tabularx}{\textwidth}{@{}r @{\hspace{0.5em}} X@{}}
-       题目（中文）： & \underline{\makebox[\linewidth]{\heiti\zihao{-3} 【黑体、小三号】}} \\[11.2pt]
-       （英文）： & \underline{\makebox[\linewidth]{\timesfont\zihao{4} 【Times New Roman、四号】}} \\
-     \end{tabularx}
-    }
-
-    % 题目英文(第20格=296.4pt) → 元信息栏(第25格=374.4pt)，空5格：5 * 15.6pt = 78pt
-    \vspace{78pt}
-    % 信息栏（Word: line=2.5x auto，用表格严格对齐）
-    {\renewcommand{\arraystretch}{2.5}
-     \songti\zihao{4}
-     \begin{tabular}{r @{\hspace{0em}} l}
-       学\hspace{2em}院 &
-         \underline{\makebox[6cm]{【宋体、四号】}} \\
-       年级专业 &
-         \underline{\makebox[6cm]{【宋体、四号】}} \\
-       学生姓名 &
-         \underline{\makebox[6cm]{【宋体、四号】}} \\
-       学\hspace{2em}号 &
-         \underline{\makebox[6cm]{【宋体、四号】}} \\
-       指导教师 &
-         \underline{\makebox[6cm]{【宋体、四号】}} \\
-     \end{tabular}
-    }
-
-    % 间距6.5行：6.5 * 15.6pt = 101.4pt
-    \vspace{101.4pt}
-    % 完成日期
-    {\songti\zihao{3}\bfseries
-     完\hspace{0.5em}成\hspace{0.5em}日\hspace{0.5em}期%
-     \hspace{2em}%
-     {\songti\zihao{4} 20\kern0.1em%
-      {\songti\zihao{3}\bfseries 年\kern0.1em%
-      \songti\zihao{4} 4\kern0.1em%
-      \songti\zihao{3}\bfseries 月}}\hfill
-    }\par
-
-  \end{titlepage}
-}
-
-% ==================== 诚信声明 ====================
-\newcommand{\makedeclaration}{
-  \newpage
-  \thispagestyle{empty}
-  \setstretch{1.0}
-  \setlength{\parindent}{0pt}
-
-  \vspace{22pt}
-
-  % 标题：宋体 小二号 18pt 加粗 居中（Word: SimSun 18pt bold jc=center）
-  % 两个标题之间间距为2格 2*15.6 - 18 = 13.2pt
-  {\centering
-   {\songti\zihao{-2}\bfseries 上海师范大学本科毕业论文（设计）}\par\vspace{13.2pt}
-   {\songti\zihao{-2}\bfseries 诚信声明}\par
-  }
-  % 标题与正文间距为3格： 3*15.6pt = 46.8pt
-  \vspace{46.8pt}
-
-  % 正文：宋体 四号 14pt，首行缩进 28pt（Word: firstLine=560 = 28pt）
-  % 正文与基线对齐，行距为2格 2*15.6pt = 31.2pt
-  \setlength{\parindent}{28pt}%
-  \songti\fontsize{14pt}{31.2pt}
-
-  本人郑重声明：所呈交的毕业论文（设计）《%
-  \hspace{0.5em}\underline{\makebox[5cm]{【此处填写论文题目，须与封面一致】}}\hspace{0.5em}%
-  》是本人在指导教师的指导下，进行研究工作所取得的成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式注明。本论文（设计）不包含任何其他个人或集体已经发表或撰写过的作品成果。所用软件工具（含AI工具）在本论文（设计）中仅用于辅助性工作，论文核心观点、研究结论及原创性内容均由本人独立完成，未通过软件工具生成论文主体内容或伪造研究数据。\par
-
-  \vspace{1em}
-
-  本人完全意识到本声明应承担的法律责任。\par
-
-  \vspace{3cm}
-
-  % 签名区（右对齐，行距 22pt 固定值）
-  \begin{flushright}
-    \setlength{\baselineskip}{22pt}
-    \songti\zihao{4}
-    作者签名：【须本人手写签名，下同】\\[0.5cm]
-    日期：\hspace{1.5em}年\hspace{1em}月\hspace{1.5em}日
-  \end{flushright}
-}
-
-% ==================== 中文摘要 ====================
-\newcommand{\cnabstracttitle}{%
-  {
-    \newpage
-    \thispagestyle{empty}
-    \vspace*{1cm}
-    {\centering\heiti\zihao{3} 摘要\par}
-    \vspace{0.5cm}
-  }
-}
-
-\newenvironment{cnabstract}{%
-  \cnabstracttitle
-  \songti\zihao{-4}
-  \setlength{\parindent}{24pt}
-  \setlength{\baselineskip}{20pt}
-  \setlength{\parskip}{0pt}
-}{%
-  \par
-  \vspace{0.5em}
-}
-
-\newcommand{\cnkeywords}[1]{%
-  \vspace{0.5em}
-  \setlength{\parindent}{28pt}
-  {\heiti\zihao{4} 关键词：}%
-  {\songti\zihao{-4} #1}%
-  \par
-}
-
-% ==================== 英文摘要 ====================
-\newcommand{\enabstracttitle}{%
-  \newpage
-  \thispagestyle{empty}
-  \vspace*{1cm}
-  {\centering\heiti\zihao{3} Abstract\par}
-  \vspace{0.5cm}
-}
-
-\newenvironment{enabstract}{%
-  \enabstracttitle
-  \timesfont\zihao{4}
-  \setlength{\parindent}{24pt}
-  \setlength{\baselineskip}{20pt}
-  \setlength{\parskip}{0pt}
-}{%
-  \par
-  \vspace{0.5em}
-}
-
-\newcommand{\enkeywords}[1]{%
-  \vspace{0.5em}
-  \setlength{\parindent}{28pt}
-  {\heiti\zihao{4}\bfseries Keywords: }%
-  {\timesfont\zihao{4} #1}%
-  \par
-}
-
-% ==================== 正文开始 ====================
 \begin{document}
 
 % ===== 封面 =====
@@ -380,7 +29,7 @@
 % ===== 中文摘要 =====
 \begin{cnabstract}
   摘要内容用宋体、小四号（12pt），每段首行缩进 2 字符，行距设为固定值 20 磅。
-  “关键词”三字用黑体、四号（14pt），其后关键词用宋体、小四号，以「；」分隔
+  "关键词"三字用黑体、四号（14pt），其后关键词用宋体、小四号，以「；」分隔
   （最后一个关键词后不用加标点符号），行距设为固定值 20 磅。
 
   此处为摘要正文内容，请将论文的摘要文字填入此处。摘要应简要说明研究目的、方法、
@@ -406,11 +55,12 @@
 
 % ===== 目录 =====
 \newpage
-\renewcommand{\contentsname}{\centering\heiti\zihao{3} 目\quad 录}
 \tableofcontents
 
 % ===== 正文（以下使用样式即可） =====
 \newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
 \pagestyle{fancy}
 
 % --- 导言（一级标题）---
@@ -476,8 +126,31 @@
 比如：图 1、图 2……图编号必须连续，不得重复或跳跃。全文仅有一图时，可不编序号，
 在图标题前加「附图」字样即可。
 
-温馨提示：为防图片跑位，可通过插入表格，再将图片放入表格的方法，固定图片位置。
-记得最后将表格设置为「无框线」，如图 1、图 2 所示。
+% 一排一张图片示例
+\begin{figure}[htbp]
+  \centering
+  \colorbox{gray!20}{\parbox{0.6\textwidth}{\centering\vspace{3cm}【图片占位，请替换为实际图片】\vspace{3cm}}}
+  \caption{单张图片示例}
+  \label{fig:single}
+\end{figure}
+
+% 一排两张图片示例
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\setlength{\fboxsep}{0pt}\colorbox{gray!20}{\parbox{\linewidth}{\centering\vspace{2cm}【图片1占位】\vspace{2cm}}}}
+    \caption{左侧图片示例}
+    \label{fig:left}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    {\setlength{\fboxsep}{0pt}\colorbox{gray!20}{\parbox{\linewidth}{\centering\vspace{2cm}【图片2占位】\vspace{2cm}}}}
+    \caption{右侧图片示例}
+    \label{fig:right}
+  \end{minipage}
+\end{figure}
 
 % --- 第三部分 ---
 \section{第三部分}
@@ -489,15 +162,14 @@
   \centering
   \caption{表题}
   \label{tab:example}
-  \begin{tabular}{|c|c|c|}
-    \hline
+  \begin{tabularx}{\textwidth}{@{}XXX@{}}
+    \toprule
     列标题1 & 列标题2 & 列标题3 \\
-    \hline
+    \midrule
     数据1 & 数据2 & 数据3 \\
-    \hline
     数据4 & 数据5 & 数据6 \\
-    \hline
-  \end{tabular}
+    \bottomrule
+  \end{tabularx}
 \end{table}
 
 % --- 第四部分 ---
