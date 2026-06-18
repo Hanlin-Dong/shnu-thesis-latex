@@ -282,14 +282,21 @@
     \vspace{93.6pt}
     {\heiti\zihao{-3}
      \noindent
-     \begin{tabularx}{\textwidth}{@{}r @{\hspace{0.5em}} X@{}}
-       题目（中文）： & \underline{\makebox[\linewidth]{\heiti\zihao{-3} \shnu@title}} \\[11.2pt]
-       （英文）： & \underline{\makebox[\linewidth]{\timesfont\zihao{4} \shnu@etitle}} \\
-     \end{tabularx}
+     \begin{minipage}[t][96pt][t]{\textwidth}
+       \begin{tabularx}{\textwidth}{@{}p{7em} @{}X@{}}
+         \makebox[7em][r]{题目（中文）：} &
+         \shnu@title \\
+         \cline{2-2}
+         \multicolumn{2}{@{}l@{}}{\vspace{2pt}}\\
+         \makebox[7em][r]{（英文）：} &
+         \shnu@etitle \\
+         \cline{2-2}
+       \end{tabularx}
+     \end{minipage}
     }
 
     % 信息栏
-    \vspace{78pt}
+    \vspace{58pt}
     {\renewcommand{\arraystretch}{2.5}
      \songti\zihao{4}
      \hspace{30pt}%
@@ -312,9 +319,9 @@
     {\songti\zihao{3}\bfseries
      完\hspace{0.5em}成\hspace{0.5em}日\hspace{0.5em}期%
      \hspace{2em}%
-     {\songti\zihao{4} 20\kern0.1em%
+     {\songti\zihao{4} \shnu@year \kern0.1em%
       {\songti\zihao{3}\bfseries 年\kern0.1em%
-      \songti\zihao{4} \shnu@year\kern0.1em%
+      \songti\zihao{4} \shnu@month\kern0.1em%
       \songti\zihao{3}\bfseries 月}}\hfill
     }\par
 
