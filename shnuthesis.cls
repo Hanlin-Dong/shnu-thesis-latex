@@ -44,23 +44,78 @@
   footskip    = 1.75cm,
 }
 
-% ---------- 字体 ----------
-\setCJKmainfont{Songti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-\setCJKsansfont{Heiti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-\setCJKmonofont{STFangsong}
-\setCJKfamilyfont{zhsong}{Songti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-\setCJKfamilyfont{zhhei}{Heiti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
-\setCJKfamilyfont{zhfs}{STFangsong}
-\setCJKfamilyfont{zhkai}{STKaiti}
+% ---------- 字体（优先项目 fonts/ 目录，其次系统） ----------
+\IfFileExists{./fonts/Simsun.ttc}{
+  % 使用项目 fonts/ 目录自带的字体文件
+  \setCJKmainfont{Simsun}[
+    Path       = ./fonts/,
+    Extension  = .ttc,
+    UprightFont= *,
+    BoldFont   = SimHei,
+    BoldFeatures={Path=./fonts/, Extension=.ttf}
+  ]
+  \setCJKsansfont{SimHei}[Path=./fonts/, Extension=.ttf, BoldFont=*, BoldFeatures={FakeBold=4}]
+  \setCJKmonofont{Fangsong}[Path=./fonts/, Extension=.ttf]
+  \setCJKfamilyfont{zhsong}{Simsun}[
+    Path       = ./fonts/,
+    Extension  = .ttc,
+    UprightFont= *,
+    BoldFont   = SimHei,
+    BoldFeatures={Path=./fonts/, Extension=.ttf}
+  ]
+  \setCJKfamilyfont{zhhei}{SimHei}[Path=./fonts/, Extension=.ttf, BoldFont=*, BoldFeatures={FakeBold=4}]
+  \setCJKfamilyfont{zhfs}{Fangsong}[Path=./fonts/, Extension=.ttf]
+  \setCJKfamilyfont{zhkai}{STKaiti}
+  \newfontfamily\timesfont{Times New Roman}
+}{
+  % 回退：按系统检测
+  \IfFontExistsTF{Songti SC}{
+    % macOS 系统字体
+    \setCJKmainfont{Songti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+    \setCJKsansfont{Heiti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+    \setCJKmonofont{STFangsong}
+    \setCJKfamilyfont{zhsong}{Songti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+    \setCJKfamilyfont{zhhei}{Heiti SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+    \setCJKfamilyfont{zhfs}{STFangsong}
+    \setCJKfamilyfont{zhkai}{STKaiti}
+    \newfontfamily\timesfont{Times}
+  }{
+    \IfFontExistsTF{SimSun}{
+      % Windows 系统字体
+      \setCJKmainfont{SimSun}[BoldFont=SimHei]
+      \setCJKsansfont{SimHei}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKmonofont{FangSong}
+      \setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei]
+      \setCJKfamilyfont{zhhei}{SimHei}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKfamilyfont{zhfs}{FangSong}
+      \setCJKfamilyfont{zhkai}{KaiTi}
+      \newfontfamily\timesfont{Times New Roman}
+    }{
+      % Linux / 其他：尝试通用名称
+      \setCJKmainfont{Noto Serif CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKsansfont{Noto Sans CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKmonofont{Noto Sans Mono CJK SC}
+      \setCJKfamilyfont{zhsong}{Noto Serif CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKfamilyfont{zhhei}{Noto Sans CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \setCJKfamilyfont{zhfs}{Noto Sans Mono CJK SC}
+      \setCJKfamilyfont{zhkai}{Noto Serif CJK SC}[BoldFont=*,BoldFeatures={FakeBold=4}]
+      \newfontfamily\timesfont{Times New Roman}
+    }
+  }
+}
 \newcommand{\songti}{\CJKfamily{zhsong}}
 \newcommand{\heiti}{\CJKfamily{zhhei}}
 \newcommand{\fangsong}{\CJKfamily{zhfs}}
 \newcommand{\kaishu}{\CJKfamily{zhkai}}
 
-\setmainfont{Times}
+% 英文字体
+\IfFontExistsTF{Times}{
+  \setmainfont{Times}
+}{
+  \setmainfont{Times New Roman}
+}
 \setsansfont{Arial}
 \setmonofont{Courier New}
-\newfontfamily\timesfont{Times}
 
 % ---------- 正文行距与缩进 ----------
 \setlength{\baselineskip}{20pt}
