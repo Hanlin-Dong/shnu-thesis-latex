@@ -248,7 +248,7 @@
 \newcommand{\shnu@advisor}{}
 \newcommand{\shnu@year}{}
 \newcommand{\shnu@month}{}
-\newcommand{\shnu@logo}{logo.png}
+\newcommand{\shnu@logo}{assets/logo.png}
 
 % ---------- 用户接口 ----------
 \renewcommand{\title}[1]{\gdef\shnu@title{#1}\gdef\@title{#1}}
