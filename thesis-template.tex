@@ -120,12 +120,14 @@
 
 插图应精选，尺寸应合理，按在论文中出现的先后顺序用阿拉伯数字统一编号，
 比如：图 1、图 2……图编号必须连续，不得重复或跳跃。
-一张图片占整行的示例见图 \ref{fig:single}。一行排版两张图片的示例见图 \ref{fig:left} 和图 \ref{fig:right}。
+一行排版一张图片的示例见图 \ref{fig:single}。一行排版两张图片的示例见图 \ref{fig:left} 和图 \ref{fig:right}。
+多子图的示例见图 \ref{fig:multi}，子图1和子图2分别对应图 \ref{fig:sub:a}和图 \ref{fig:sub:b}。
+
 
 % 一排一张图片示例
 \begin{figure}[htbp]
   \centering
-  \placeholder{0.6\textwidth}{3cm}{【图片占位，请替换为实际图片】}
+  \placeholder{0.6\textwidth}{2cm}{【图片占位，请替换为实际图片】}
   % \includegraphics[width=0.6\textwidth]{figures/your-image.png}
   \caption{单张图片示例}
   \label{fig:single}
@@ -136,7 +138,7 @@
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \placeholder{\linewidth}{2cm}{【图片1占位】}
+    \placeholder{\linewidth}{1.5cm}{【图片1占位】}
     % \includegraphics[width=\linewidth]{figures/image-left.png}
     \caption{左侧图片示例}
     \label{fig:left}
@@ -144,7 +146,7 @@
   \hfill
   \begin{minipage}[t]{0.48\textwidth}
     \centering
-    \placeholder{\linewidth}{2cm}{【图片2占位】}
+    \placeholder{\linewidth}{1.5cm}{【图片2占位】}
     % \includegraphics[width=\linewidth]{figures/image-right.png}
     \caption{右侧图片示例}
     \label{fig:right}
@@ -156,17 +158,17 @@
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \placeholder{\linewidth}{2cm}{【子图（a）占位】}
+    \placeholder{\linewidth}{1.5cm}{【子图（a）占位】}
     % \includegraphics[width=\linewidth]{figures/sub-a.png}
-    \caption{}
+    \caption{子图1}
     \label{fig:sub:a}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \placeholder{\linewidth}{2cm}{【子图（b）占位】}
+    \placeholder{\linewidth}{1.5cm}{【子图（b）占位】}
     % \includegraphics[width=\linewidth]{figures/sub-b.png}
-    \caption{}
+    \caption{子图2}
     \label{fig:sub:b}
   \end{subfigure}
   \caption{多子图示例}

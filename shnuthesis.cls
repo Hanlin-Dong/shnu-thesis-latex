@@ -130,8 +130,16 @@
 \setlength{\parskip}{0pt}
 \setlength{\parindent}{24pt}
 
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}%
+}
+
 \DeclareCaptionFont{shnucap}{\zihao{-5}}
 \captionsetup{font=shnucap,skip=8pt}
+\captionsetup[subfigure]{font=shnucap}
 
 \ctexset{
   secnumdepth    = 4,
@@ -417,4 +425,10 @@
   {\timesfont\zihao{4} #1}%
   \par
 }
+
+% ---------- 正文表格字号 ----------
+% 使用方法：在正文开始处调用 \settablesize 将表格字体设为五号
+% 仅影响调用后的表格，不影响封面页
+\RequirePackage{etoolbox}
+\newcommand{\settablesize}{\AtBeginEnvironment{tabular}{\zihao{5}}}
 \makeatother
