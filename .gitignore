@@ -15,6 +15,9 @@ texput.log
 *.run.xml
 *.docx
 
+# Editor / IDE config
+.claude/
+
 # Editor temp files
 ~$*
 
