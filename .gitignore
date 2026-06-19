@@ -17,6 +17,7 @@ texput.log
 
 # Editor / IDE config
 .claude/
+CLADE.md
 
 # Editor temp files
 ~$*
