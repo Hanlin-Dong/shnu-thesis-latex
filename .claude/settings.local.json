@@ -34,7 +34,11 @@
       "Bash(./build *)",
       "Bash(git init *)",
       "Bash(git config *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(GIT_HTTP_VERSION=1.1 git push -u origin main)",
+      "Bash(ssh -T -o ConnectTimeout=10 git@github.com)"
     ]
   }
 }
